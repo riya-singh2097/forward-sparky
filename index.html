@@ -211,9 +211,17 @@ body.running .block, body.running .pal { pointer-events: none; }
 body.won, body.alerting { overflow: hidden; }
 
 @media (max-width: 480px) {
+  :root {
+    --bw: clamp(52px, 15vw, 64px);
+    --bh: calc(var(--bw) * 1.04);
+    --pw: calc(var(--bw) * 1.12);
+    --gap: 4px;
+    --ts: clamp(36px, calc((100vw - 76px) / 7), 56px);
+  }
   .dot { width: 44px; height: 44px; font-size: 1.25rem; }
-  .stage, .code { padding: 10px; border-radius: 20px; }
-  .tray { padding: 8px 12px 8px 8px; }
+  .stage, .code { padding: 8px; border-radius: 20px; }
+  .panda-in { width: 100%; }
+  .tray { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: 8px; }
   .box { padding: 10px; }
   .pill { padding: 0 14px; font-size: 1rem; }
 }
